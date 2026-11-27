@@ -3,41 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Code Nhạc YouTube</title>
+    <title>Test Code Nhạc YouTube - Nhập Key Động</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-top: 50px;
+            padding-top: 40px;
             min-height: 100vh;
             margin: 0;
         }
 
         .container {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            padding: 30px;
+            backdrop-filter: blur(12px);
+            padding: 25px;
             border-radius: 15px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             width: 100%;
             max-width: 500px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
         }
 
-        h2 { text-align: center; margin-top: 0; }
-
-        .search-box {
+        .input-group {
             display: flex;
-            gap: 10px;
+            flex-direction: column;
+            gap: 8px;
             margin-bottom: 20px;
         }
 
+        .input-group label {
+            font-size: 14px;
+            color: #b0bec5;
+        }
+
         input {
-            flex: 1;
             padding: 12px;
             border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.2);
@@ -47,6 +50,13 @@
             font-size: 14px;
         }
 
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input { flex: 1; }
+
         button {
             padding: 12px 20px;
             border-radius: 8px;
@@ -55,78 +65,54 @@
             color: white;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
+            transition: 0.2s;
+            white-space: nowrap;
         }
 
         button:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
 
-        .results {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .results { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
 
         .item {
-            display: flex;
-            gap: 15px;
-            background: rgba(0,0,0,0.3);
-            padding: 10px;
-            border-radius: 10px;
-            cursor: pointer;
-            align-items: center;
-            border: 1px solid transparent;
-            transition: 0.2s;
+            display: flex; gap: 15px; background: rgba(0,0,0,0.3);
+            padding: 10px; border-radius: 10px; cursor: pointer;
+            align-items: center; border: 1px solid transparent; transition: 0.2s;
         }
 
-        .item:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.3);
-        }
-
-        .item img {
-            width: 100px;
-            height: 56px;
-            border-radius: 6px;
-            object-fit: cover;
-        }
-
-        .item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 14px;
-        }
-
+        .item:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+        .item img { width: 100px; height: 56px; border-radius: 6px; object-fit: cover; }
+        .item-info { font-size: 14px; }
+        
         .now-playing {
-            margin-top: 20px;
-            padding: 15px;
-            background: rgba(76, 175, 80, 0.2);
-            border: 1px solid #4CAF50;
-            border-radius: 8px;
-            display: none;
-            text-align: center;
-            font-weight: bold;
-            color: #a5d6a7;
+            margin-top: 15px; padding: 15px; background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4CAF50; border-radius: 8px; display: none;
+            text-align: center; font-weight: bold; color: #a5d6a7;
         }
 
-        /* Khung iframe video YouTube được thu nhỏ về 0 để chỉ phát tiếng */
         #yt-player { position: absolute; width: 0; height: 0; border: none; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h2>🎧 Tìm nhạc ôn thi</h2>
+        <h2 style="text-align: center; margin-top: 0;">🎧 Test Nhạc YouTube</h2>
         
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Nhập tên bài hát (VD: Lofi học bài...)">
-            <button onclick="searchMusic()">Tìm kiếm</button>
+        <!-- Ô nhập API Key riêng -->
+        <div class="input-group">
+            <label for="apiKeyInput">Cấu hình YouTube API Key:</label>
+            <input type="text" id="apiKeyInput" placeholder="Dán API Key vào đây..." value="AIzaSyCSb5-s-NqVyQYPbEKM2gvpcR9KPwwpjME">
         </div>
 
-        <!-- Trạng thái đang phát -->
-        <div id="nowPlaying" class="now-playing">Đang phát: ...</div>
+        <!-- Ô tìm kiếm bài hát -->
+        <div class="input-group">
+            <label for="searchInput">Tìm bài hát:</label>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="VD: Nhạc không lời học bài...">
+                <button onclick="searchMusic()">Tìm kiếm</button>
+            </div>
+        </div>
 
-        <!-- Kết quả tìm kiếm -->
+        <div id="nowPlaying" class="now-playing">Đang phát: ...</div>
         <div id="results" class="results"></div>
     </div>
 
@@ -134,11 +120,9 @@
     <div id="yt-player"></div>
 
     <script>
-        // API Key của bạn đã được gắn vào đây
-        const API_KEY = 'AIzaSyCSb5-s-NqVyQYPbEKM2gvpcR9KPwwpjME';
         let player;
 
-        // 1. Tải thư viện YouTube Iframe API
+        // Tải thư viện YouTube Iframe API
         const tag = document.createElement('script');
         tag.src = "https://www.youtube.com/iframe_api";
         const firstScriptTag = document.getElementsByTagName('script')[0];
@@ -146,31 +130,40 @@
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('yt-player', {
-                height: '0', 
-                width: '0',
-                videoId: '',
-                events: {
-                    'onReady': () => console.log("Player đã sẵn sàng!")
-                }
+                height: '0', width: '0', videoId: '',
+                events: { 'onReady': () => console.log("Player đã sẵn sàng!") }
             });
         }
 
-        // 2. Hàm tìm kiếm
         async function searchMusic() {
-            const query = document.getElementById('searchInput').value;
-            if (!query) return;
-
+            // Lấy Key từ ô input thay vì code cứng
+            const apiKey = document.getElementById('apiKeyInput').value.trim();
+            const query = document.getElementById('searchInput').value.trim();
             const resultsDiv = document.getElementById('results');
+
+            if (!apiKey) {
+                alert("Vui lòng dán API Key vào ô cấu hình!");
+                return;
+            }
+            if (!query) {
+                alert("Vui lòng nhập tên bài hát!");
+                return;
+            }
+
             resultsDiv.innerHTML = '<div style="text-align:center">Đang tìm kiếm...</div>';
 
-            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=5&q=${encodeURIComponent(query)}&type=video&key=${API_KEY}`;
+            // Gắn apiKey động vào URL
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=5&q=${encodeURIComponent(query)}&type=video&key=${apiKey}`;
             
             try {
                 const response = await fetch(url);
                 const data = await response.json();
                 
                 if(data.error) {
-                    resultsDiv.innerHTML = `<div style="color:#ff5252; text-align:center">Lỗi: ${data.error.message}</div>`;
+                    let errorMsg = data.error.message;
+                    // Bắt luôn lỗi 403 nếu test trúng Key bị lỗi hoặc cạn lượt
+                    if (data.error.code === 403) errorMsg = "Lỗi 403: API Key chưa cấp quyền hoặc đã hết hạn mức (Quota Exceeded).";
+                    resultsDiv.innerHTML = `<div style="color:#ff5252; text-align:center">${errorMsg}</div>`;
                     return;
                 }
 
@@ -185,31 +178,26 @@
                     div.className = 'item';
                     div.innerHTML = `
                         <img src="${thumb}" alt="thumbnail">
-                        <div class="item-info">
-                            <strong>${title}</strong>
-                        </div>
+                        <div class="item-info"><strong>${title}</strong></div>
                     `;
                     
-                    // Xử lý sự kiện click để phát nhạc
                     div.onclick = () => {
                         player.loadVideoById(videoId);
                         player.playVideo();
                         
-                        // Hiển thị thông báo đang phát
                         const nowPlaying = document.getElementById('nowPlaying');
                         nowPlaying.style.display = 'block';
                         nowPlaying.innerText = `Đang phát: ${title}`;
                     };
-                    
                     resultsDiv.appendChild(div);
                 });
             } catch (error) {
                 console.error("Lỗi:", error);
-                resultsDiv.innerHTML = '<div style="color:#ff5252; text-align:center">Lỗi kết nối API!</div>';
+                resultsDiv.innerHTML = '<div style="color:#ff5252; text-align:center">Lỗi kết nối mạng!</div>';
             }
         }
 
-        // Bấm phím Enter để tìm
+        // Bấm phím Enter ở ô tìm bài hát
         document.getElementById('searchInput').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') searchMusic();
         });
